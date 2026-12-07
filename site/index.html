@@ -11,160 +11,156 @@
 <meta name="theme-color" content="#0f0a0b">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
+<script src="js/icons.js"></script>
 <script src="js/themes.js"></script>
 <script src="js/effects.js"></script>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas>
-<div id="glow" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="brand" href="#"><img src="img/icon.png" alt="" width="28" height="28">Lychee</a>
-  <nav>
-    <a href="#features">Features</a>
-    <a href="#themes">Themes</a>
+  <a class="brand" href="#top"><img src="img/icon.png" alt="" width="26" height="26">Lychee</a>
+  <nav aria-label="Sections">
+    <a href="#features">What it does</a>
     <a href="#download">Download</a>
-    <a href="#faq">FAQ</a>
+    <a href="#faq">Questions</a>
   </nav>
-  <a class="btn primary small" href="#download">Download</a>
 </header>
 
-<main>
-  <!-- hero -->
+<main id="top">
   <section class="hero">
-    <div class="pill"><span class="dot"></span><span id="version-pill">Free for Windows &amp; Mac</span></div>
     <h1 class="wordmark">Lychee</h1>
     <p class="lead">A Chromium browser with animated themes, a built-in ad blocker, YouTube fixes, and private and Tor tabs. Free for Windows and Mac.</p>
     <div class="cta">
-      <a class="btn primary big" id="hero-dl" href="#download"><span class="ico">↓</span><span id="hero-dl-text">Download Lychee</span></a>
-      <a class="btn big ghost" href="#features">See what it does</a>
+      <a class="btn primary" id="hero-dl" href="#download"><span id="hero-dl-text">Download Lychee</span></a>
+      <a class="textlink" href="#download">Other downloads</a>
     </div>
-    <p class="small muted" id="hero-sub">Windows 10/11 · macOS 11+ · No account, no tracking</p>
-    <figure class="shot hero-shot">
-      <img src="img/home-lychee.png" alt="Lychee's home page in the classic pink Lychee theme" id="hero-img">
-    </figure>
+    <p class="fine" id="version-line">For Windows 10 and 11, and macOS 11 or newer. You don't need an account.</p>
   </section>
 
-  <!-- features -->
-  <section id="features" class="section">
-    <h2>Built in</h2>
-    <p class="section-lead">All of this comes with Lychee. You don't need an extension for any of it.</p>
-    <div class="grid">
-      <article class="card feat">
-        <div class="ficon">✦</div>
-        <h3>Animated themes</h3>
-        <p>Lychee starts in pink. Other themes add snow and string lights at Christmas, falling leaves in autumn, bats in October, cherry blossoms in spring, or a blizzard over a video of frozen woods. Seasonal mode changes the theme each season.</p>
-      </article>
-      <article class="card feat">
-        <div class="ficon">▶</div>
-        <h3>YouTube fixes</h3>
-        <p>Ambient Light spreads the video's colours around the player. YouTube takes your Lychee theme's colours. Video ads are muted and skipped, and videos play at the quality that fits your screen.</p>
-      </article>
-      <article class="card feat">
-        <div class="ficon">⌕</div>
-        <h3>Lychee Search</h3>
-        <p>Private search in your theme's colours. Clicking an image opens it in a sidebar on the right, like Google. The address bar shows the words you searched for instead of the search link.</p>
-      </article>
-      <article class="card feat">
-        <div class="ficon">⛨</div>
-        <h3>Ad &amp; tracker blocker</h3>
-        <p>Lychee blocks ads and trackers on every site from the start, using the EasyList and EasyPrivacy filter lists. The shield button in the toolbar turns it off and on.</p>
-      </article>
-      <article class="card feat">
-        <div class="ficon">◐</div>
-        <h3>Private &amp; Tor tabs</h3>
-        <p>Private tabs keep no history or cookies after you close them. Tor tabs send your traffic through the Tor network to hide your IP address; they need Tor installed, and Lychee links you to the download. HTTPS-only mode and encrypted DNS are on from the start.</p>
-      </article>
-      <article class="card feat">
-        <div class="ficon">⚡</div>
-        <h3>Panic key &amp; disguise</h3>
-        <p>The panic key opens a page you choose, such as Google Classroom, and mutes every tab. Press it again to get your tabs back. Disguise changes the window's name and taskbar icon to Google Docs, Classroom, Canvas or another site.</p>
-      </article>
-      <article class="card feat">
-        <div class="ficon">⟳</div>
-        <h3>Updates itself</h3>
-        <p>On Windows, new versions download in the background and install when you restart Lychee. This works for the portable version too.</p>
-      </article>
-      <article class="card feat">
-        <div class="ficon">⌂</div>
-        <h3>Home page</h3>
-        <p>The home page has a search box, your shortcuts, a clock, recently visited sites and an optional wallpaper of your own. The history, bookmarks and downloads pages use the same theme.</p>
-      </article>
+  <!-- the live demo: a small Lychee window whose tabs are the themes -->
+  <section class="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title" class="visually-hidden">Try the themes</h2>
+    <div class="win" id="win">
+      <div class="win-strip">
+        <div class="win-lights" id="win-lights" hidden></div>
+        <div class="win-tabs" id="win-tabs" role="tablist" aria-label="Themes"></div>
+        <div class="win-ctl" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="win-bar" aria-hidden="true">
+        <span class="win-nav"><i data-icon="left"></i><i data-icon="right"></i><i data-icon="reload"></i></span>
+        <span class="win-omni"><i data-icon="sparkle"></i>Search Lychee or type a URL</span>
+        <span class="win-nav"><i data-icon="shieldCheck"></i><i data-icon="download"></i></span>
+      </div>
+      <div class="win-body">
+        <div class="win-rail" aria-hidden="true">
+          <i data-icon="home" class="on"></i><i data-icon="bookmark"></i><i data-icon="history"></i><i data-icon="download"></i>
+          <span class="grow"></span>
+          <i data-icon="eyeOff"></i><i data-icon="onion"></i><i data-icon="sliders"></i>
+        </div>
+        <div class="win-page">
+          <div class="win-wall" id="win-wall"></div>
+          <canvas class="win-fx" id="win-fx" aria-hidden="true"></canvas>
+          <div class="win-home">
+            <p class="win-word">Lychee</p>
+            <div class="win-search"><i data-icon="search"></i><span>Search for anything!</span></div>
+            <p class="win-theme" id="win-theme" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="demo-note">The tabs above are Lychee's themes. Click one: the colours, wallpaper and falling snow, leaves or bats come from the same code the app runs.</p>
+  </section>
+
+  <section id="features" class="block">
+    <h2>What it does</h2>
+    <div class="groups">
+      <div class="group">
+        <h3>Looks</h3>
+        <ul>
+          <li><b>Nine themes.</b> Snow and string lights at Christmas, falling leaves, bats, cherry blossoms, fireflies, stars, or a blizzard over a video of frozen woods. Seasonal mode changes the theme each season.</li>
+          <li><b>Your own wallpaper.</b> Put any picture behind the home page and choose how dark it gets.</li>
+          <li><b>Hide the sidebar.</b> Press Win+Shift+Caps Lock to give pages the full width.</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>YouTube</h3>
+        <ul>
+          <li><b>Ambient Light.</b> The video's colours spread as a soft glow around the player.</li>
+          <li><b>Ads muted and skipped.</b> Video ads go quiet and skip the moment they start, and ad slots are hidden.</li>
+          <li><b>Sharper video.</b> Videos play at the quality that fills your screen instead of YouTube's low "Auto" pick.</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Blocking and privacy</h3>
+        <ul>
+          <li><b>Ad and tracker blocker.</b> On for every site from the start, using EasyList and EasyPrivacy. The shield button turns it off and on.</li>
+          <li><b>Private and Tor tabs.</b> Private tabs keep no history or cookies. Tor tabs hide your IP address and need Tor installed.</li>
+          <li><b>Encrypted DNS and HTTPS-only.</b> Both are on from the start, so your network can't read which sites you look up or change the pages.</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Tabs and windows</h3>
+        <ul>
+          <li><b>Drag tabs between windows.</b> Pull a tab off the strip to give it its own window, or drop it on another window's tabs.</li>
+          <li><b>Background tabs wait.</b> A video opened with a middle click starts when you open its tab.</li>
+          <li><b>Panic key and disguise.</b> One key opens a page you choose and mutes every tab. Disguise shows another site's name and icon in the taskbar.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- themes -->
-  <section id="themes" class="section">
-    <h2>Try the themes</h2>
-    <p class="section-lead">This page runs the same theme code as Lychee. Pick one to see it.</p>
-    <div class="theme-picker" id="theme-picker"></div>
-    <div class="gallery">
-      <figure class="shot"><img src="img/home-christmas.png" alt="Lychee home page with the Christmas theme and falling snow" loading="lazy"><figcaption>The Christmas theme puts snow on every page and lights on the tab bar</figcaption></figure>
-      <figure class="shot"><img src="img/search.png" alt="Lychee Search results in the Christmas theme" loading="lazy"><figcaption>Lychee Search in the Christmas theme</figcaption></figure>
-      <figure class="shot"><img src="img/themes.png" alt="Lychee's theme settings" loading="lazy"><figcaption>Nine themes, plus seasonal mode</figcaption></figure>
-      <figure class="shot"><img src="img/frame-christmas.png" alt="Lychee's tab strip with Christmas lights" loading="lazy"><figcaption>Christmas lights along the tab strip</figcaption></figure>
-    </div>
+  <section class="block shots" aria-label="Screenshots">
+    <figure><img src="img/home-christmas.png" alt="Lychee's home page in the Christmas theme with falling snow" loading="lazy"><figcaption>The home page in the Christmas theme.</figcaption></figure>
+    <figure><img src="img/search.png" alt="Lychee Search results in the Christmas theme" loading="lazy"><figcaption>Lychee Search takes your theme's colours.</figcaption></figure>
   </section>
 
-  <!-- download -->
-  <section id="download" class="section">
-    <h2>Download Lychee</h2>
-    <p class="section-lead" id="dl-version">Lychee is free. Pick your system.</p>
-    <div class="dl-grid">
-      <article class="card dl" data-os="win">
-        <div class="os">Windows</div>
-        <h3>Installer</h3>
-        <p>Installs for your Windows account only, so it needs no admin password. It updates itself.</p>
-        <a class="btn primary" data-file="Lychee-Setup.exe">Download for Windows</a>
-        <span class="small muted">Windows 10 &amp; 11 · 64-bit</span>
-      </article>
-      <article class="card dl" data-os="win">
-        <div class="os">Windows</div>
-        <h3>Portable</h3>
-        <p>Unzip it anywhere, even on a USB stick, and run Lychee.exe. Your settings stay in the Profile folder next to it.</p>
-        <a class="btn" data-file="Lychee-Portable-win.zip">Download portable .zip</a>
-        <span class="small muted">No install · updates itself</span>
-      </article>
-      <article class="card dl" data-os="mac">
-        <div class="os">macOS</div>
-        <h3>Mac app</h3>
-        <p>One app for both Apple Silicon and Intel Macs. Lychee tells you when a new version is out, and you download it from here.</p>
-        <a class="btn" data-file="Lychee-mac.dmg">Download for Mac</a>
-        <span class="small muted">macOS 11 or newer · Universal</span>
-      </article>
+  <section id="download" class="block">
+    <h2>Download</h2>
+    <p class="fine" id="dl-version">Lychee is free.</p>
+    <div class="downloads">
+      <div class="dl" data-os="win">
+        <div><h3>Windows installer</h3><p>For most people. Installs for your Windows account only, so it needs no admin password, and updates itself.</p></div>
+        <a class="btn" data-file="Lychee-Setup.exe">Download .exe</a>
+      </div>
+      <div class="dl" data-os="win">
+        <div><h3>Windows portable</h3><p>Unzip it anywhere, even on a USB stick, and run Lychee.exe. Settings stay in the Profile folder next to it, and it updates itself.</p></div>
+        <a class="btn" data-file="Lychee-Portable-win.zip">Download .zip</a>
+      </div>
+      <div class="dl" data-os="mac">
+        <div><h3>Mac</h3><p>One app for Apple Silicon and Intel Macs, macOS 11 or newer. It tells you when a new version is out.</p></div>
+        <a class="btn" data-file="Lychee-mac.dmg">Download .dmg</a>
+      </div>
     </div>
 
-    <div class="card help">
-      <h3>Your computer warns you the first time</h3>
-      <p>Lychee is made by one person and isn't signed with a paid certificate yet, so Windows and macOS ask you to confirm the first time you open it.</p>
-      <div class="help-cols">
+    <div class="firstrun">
+      <h3>The first time you open it</h3>
+      <p>Lychee isn't signed with a paid certificate yet, so your computer asks you to confirm once.</p>
+      <div class="steps">
         <div>
-          <b>Windows</b>
+          <h4>Windows</h4>
           <ol><li>"Windows protected your PC" appears.</li><li>Click <b>More info</b>.</li><li>Click <b>Run anyway</b>. Windows won't ask again.</li></ol>
         </div>
         <div>
-          <b>Mac</b>
+          <h4>Mac</h4>
           <ol><li>Open the .dmg and drag Lychee into Applications.</li><li>Open Lychee. If macOS says it can't be checked, open <b>System Settings</b>, then <b>Privacy &amp; Security</b>.</li><li>Click <b>Open Anyway</b> next to Lychee.</li></ol>
         </div>
       </div>
     </div>
-    <p class="small muted center">Every release and its changes are listed on <a id="releases-link" href="#">GitHub</a>.</p>
+    <p class="fine">Every release and its changes are listed on <a id="releases-link" href="#">GitHub</a>.</p>
   </section>
 
-  <!-- faq -->
-  <section id="faq" class="section narrow">
+  <section id="faq" class="block faq">
     <h2>Questions</h2>
-    <details class="card"><summary>Is it a full browser?</summary><p>Yes. Lychee runs on Chromium, the engine inside Chrome, Edge, Brave and Opera, so sites work the same as in Chrome. Lychee adds its own interface, themes and tools.</p></details>
-    <details class="card"><summary>Does Lychee track me?</summary><p>No. Lychee has no account, no analytics and no telemetry, and your history, bookmarks and settings stay on your computer. Lychee itself connects to three places: GitHub to check for updates, which you can turn off, the ad blocker's server to refresh its filter lists every few days, and Cloudflare for encrypted DNS, which you can change or turn off in Settings.</p></details>
-    <details class="card"><summary>Is it free?</summary><p>Yes. Lychee has no ads and no paid version.</p></details>
-    <details class="card"><summary>Why does it say "unknown publisher"?</summary><p>A code-signing certificate costs money every year, and Lychee doesn't have one yet. Until it does, Windows and macOS ask you to confirm the first time. The steps are in the download section.</p></details>
-    <details class="card"><summary>Can I take it on a USB stick?</summary><p>Yes, with the Windows portable .zip. Your logins, settings and history are saved in the Profile folder next to Lychee.exe.</p></details>
+    <details><summary>Is it a full browser?</summary><p>Yes. Lychee runs on Chromium, the engine inside Chrome, Edge, Brave and Opera, so sites work the same as in Chrome. Lychee adds its own interface, themes and tools.</p></details>
+    <details><summary>Does Lychee track me?</summary><p>No. Lychee has no account, no analytics and no telemetry, and your history, bookmarks and settings stay on your computer. Lychee itself connects to three places: GitHub to check for updates, which you can turn off, the ad blocker's server to refresh its filter lists every few days, and Cloudflare for encrypted DNS, which you can change or turn off in Settings.</p></details>
+    <details><summary>Is it free?</summary><p>Yes. Lychee has no ads and no paid version.</p></details>
+    <details><summary>Why does my computer warn me?</summary><p>A code-signing certificate costs money every year, and Lychee doesn't have one yet. Until it does, Windows and macOS ask you to confirm the first time. The steps are in the download section.</p></details>
+    <details><summary>Can I take it on a USB stick?</summary><p>Yes, with the Windows portable .zip. Your logins, settings and history are saved in the Profile folder next to Lychee.exe.</p></details>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="brand"><img src="img/icon.png" alt="" width="22" height="22">Lychee</div>
-  <p class="small muted">Built on Chromium via Electron. Lychee Search is a modded DuckDuckGo; results come from DuckDuckGo. Ad blocking uses the Ghostery adblocker engine with EasyList and EasyPrivacy. Fonts: Google Sans Flex (SIL OFL). Lychee isn't affiliated with Google, YouTube, DuckDuckGo or the Tor Project.</p>
+  <p>Lychee is built on Chromium through Electron. Lychee Search is a modded DuckDuckGo, and its results come from DuckDuckGo. Ad blocking uses the Ghostery adblocker engine with EasyList and EasyPrivacy. The font is Google Sans Flex, under the SIL Open Font License. Lychee isn't affiliated with Google, YouTube, DuckDuckGo or the Tor Project.</p>
 </footer>
 
 <script src="js/site.js"></script>
