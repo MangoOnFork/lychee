@@ -65,7 +65,7 @@
       const when = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) : '';
       if (!v) return;
       $('#version-pill').textContent = `Lychee ${v} is out`;
-      $('#dl-version').textContent = `Version ${v}${when ? ' · released ' + when : ''}. Free, forever.`;
+      $('#dl-version').textContent = `Version ${v}${when ? ' · released ' + when : ''}. Lychee is free.`;
     })
     .catch(() => {});
 })();
