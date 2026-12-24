@@ -1,0 +1,2 @@
+# GROUNDWORK BANS
+# One player code per line, like 0000-0000-0000. Anything after # is a note. The first line has to stay.
